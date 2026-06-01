@@ -1,0 +1,27 @@
+# TODO: Complete during practice
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rollout-demo
+  annotations:
+    kubernetes.io/change-cause: "v1 initial"
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1        # TODO: tune for lab
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: rollout-demo
+  template:
+    metadata:
+      labels:
+        app: rollout-demo
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.25  # TODO: change image tag to trigger rollout
+        ports:
+        - containerPort: 80

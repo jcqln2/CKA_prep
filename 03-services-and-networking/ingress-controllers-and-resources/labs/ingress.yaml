@@ -1,0 +1,18 @@
+# TODO: Complete during practice
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-ingress
+spec:
+  ingressClassName: nginx  # TODO: match your controller
+  rules:
+  - host: app.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: svc-demo-clusterip  # TODO: create backend service first
+            port:
+              number: 80

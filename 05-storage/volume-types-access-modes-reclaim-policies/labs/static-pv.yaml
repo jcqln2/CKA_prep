@@ -1,0 +1,14 @@
+# TODO: Complete during practice
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lab-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+  - ReadWriteOnce  # TODO: try ReadWriteMany if backend supports
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /tmp/lab-data  # TODO: use CSI/path appropriate for lab

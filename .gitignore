@@ -1,0 +1,14 @@
+# Kubernetes local artifacts — never commit credentials
+kubeconfig
+*.kubeconfig
+*.key
+*.crt
+*.pem
+*.p12
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

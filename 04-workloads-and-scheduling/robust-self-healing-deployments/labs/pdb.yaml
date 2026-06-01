@@ -1,0 +1,10 @@
+# TODO: Complete during practice
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: rollout-demo-pdb
+spec:
+  minAvailable: 2  # TODO: align with replica count
+  selector:
+    matchLabels:
+      app: rollout-demo

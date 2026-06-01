@@ -1,0 +1,20 @@
+# TODO: Complete during practice
+# Create a Pod with requests/limits that trigger monitoring signals
+apiVersion: v1
+kind: Pod
+metadata:
+  name: resource-demo
+  namespace: default
+  labels:
+    app: resource-demo
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25
+    resources:
+      requests:
+        memory: "64Mi"
+        cpu: "100m"
+      limits:
+        memory: "128Mi"   # TODO: adjust to reproduce OOM or throttling
+        cpu: "200m"

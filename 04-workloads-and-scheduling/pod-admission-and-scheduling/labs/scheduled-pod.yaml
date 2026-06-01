@@ -1,0 +1,18 @@
+# TODO: Complete during practice
+apiVersion: v1
+kind: Pod
+metadata:
+  name: scheduled-demo
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms: []  # TODO: match node labels
+  tolerations: []  # TODO: tolerate a taint if present
+  containers:
+  - name: app
+    image: nginx:1.25
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "128Mi"

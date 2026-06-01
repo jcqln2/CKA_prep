@@ -1,0 +1,11 @@
+# TODO: Complete during practice
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+spec:
+  podSelector: {}  # all pods in namespace
+  policyTypes:
+  - Ingress
+  - Egress
+  # TODO: add rules to allow DNS (udp/53) and required app traffic

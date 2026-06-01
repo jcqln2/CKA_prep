@@ -1,0 +1,16 @@
+# TODO: Complete during practice
+# Pod that fails probes or exits — fix command, probes, or image
+apiVersion: v1
+kind: Pod
+metadata:
+  name: log-demo
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh", "-c", "echo starting; sleep 5; exit 1"]  # TODO: change to stable workload
+    livenessProbe:
+      exec:
+        command: ["true"]  # TODO: align probe with container behavior
+      initialDelaySeconds: 2
+      periodSeconds: 5

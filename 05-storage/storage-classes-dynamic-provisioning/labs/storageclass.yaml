@@ -1,0 +1,8 @@
+# TODO: Complete during practice — provisioner must exist in cluster
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: lab-sc
+provisioner: kubernetes.io/no-provisioner  # TODO: set real provisioner (e.g. rancher.io/local-path)
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete

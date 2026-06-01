@@ -1,0 +1,8 @@
+# TODO: Complete during practice
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: helm-kustomize-lab
+resources: []  # TODO: add a base deployment manifest
+# patches: []
+# commonLabels:
+#   env: lab

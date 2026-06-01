@@ -1,0 +1,26 @@
+# TODO: Complete during practice
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APP_MODE: "production"  # TODO: add keys
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secret
+type: Opaque
+stringData:
+  API_KEY: "changeme"  # TODO: use opaque / tls type as appropriate
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-demo
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh", "-c", "env && sleep 3600"]
+    env: []  # TODO: envFrom configMapRef and secretKeyRef
